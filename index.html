@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buzz's Yum Kitchen</title>
+<!-- 検索に出さない・アプリの URL を参照元として送らない -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<!-- ホーム画面に追加したときのアイコンと名前 -->
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Buzz's Yum Kitchen">
+<style>
+  body { margin: 0; padding: 40px 20px; font-family: system-ui, -apple-system, "Hiragino Sans", sans-serif;
+         background: #f6faf4; color: #2f3b30; text-align: center; line-height: 1.7; }
+  img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 2px 8px rgba(60, 90, 60, .15); }
+  h1 { font-size: 20px; color: #2e7d3c; margin: 12px 0; }
+  a { color: #4f9d5d; font-weight: 700; }
+  .setup { max-width: 420px; margin: 16px auto 0; padding: 14px 16px; text-align: left; background: #fff; border-radius: 14px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+  <img src="apple-touch-icon.png" alt="">
+  <h1>Buzz's Yum Kitchen</h1>
+
+  <!-- ふだん：すぐアプリへ移動する -->
+  <div id="go">
+    <p>アプリを開いています…</p>
+    <p><a id="appLink" href="#">開かないときはこちら</a></p>
+  </div>
+
+  <!-- ホーム画面に追加するとき（URL の末尾に #setup を付けて開く）：移動せずに手順を出す -->
+  <div id="setup" class="setup" hidden>
+    <p><b>ホーム画面に追加する手順</b></p>
+    <ol>
+      <li>画面下の共有ボタン（四角から上向きの矢印）を押す</li>
+      <li>「ホーム画面に追加」を押す</li>
+      <li>「Webアプリとして開く」が出ていればオフにする</li>
+      <li>「追加」を押す</li>
+    </ol>
+    <p>追加したアイコンから開くと、自動でアプリに移動します。</p>
+  </div>
+
+<script>
+  // アプリ（Google Apps Script のウェブアプリ）の URL
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbxLd6HFSWctSBB09ndsFVvWeIIGhzIpgg-QIhQDsreeh2YZWO0fox66L5bUnVlKsN7_Tw/exec';
+  document.getElementById('appLink').href = APP_URL;
+  if (location.hash === '#setup') {
+    // ホーム画面には「#setup の付かない URL」を登録させたいので、表示中の URL から外しておく
+    history.replaceState(null, '', location.pathname + location.search);
+    document.getElementById('go').hidden = true;
+    document.getElementById('setup').hidden = false;
+  } else {
+    location.replace(APP_URL);
+  }
+</script>
+</body>
+</html>
