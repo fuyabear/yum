@@ -31,6 +31,12 @@
     <p><a id="appLink" href="#">開かないときはこちら</a></p>
   </div>
 
+  <!-- LINE などのアプリ内ブラウザで #setup を開いたとき：ホーム画面に追加できないので Safari で開き直してもらう -->
+  <div id="inapp" class="setup" hidden>
+    <p><b>このままではホーム画面に追加できません</b></p>
+    <p>LINE などのアプリの中の画面では「ホーム画面に追加」が使えません。右下（または右上）のメニューから「<b>Safari で開く</b>」（「ブラウザで開く」）を選んでください。</p>
+  </div>
+
   <!-- ホーム画面に追加するとき（URL の末尾に #setup を付けて開く）：移動せずに手順を出す -->
   <div id="setup" class="setup" hidden>
     <p><b>ホーム画面に追加する手順</b></p>
@@ -47,9 +53,15 @@
   // アプリ（Google Apps Script のウェブアプリ）の URL
   var APP_URL = 'https://script.google.com/macros/s/AKfycbxLd6HFSWctSBB09ndsFVvWeIIGhzIpgg-QIhQDsreeh2YZWO0fox66L5bUnVlKsN7_Tw/exec';
   document.getElementById('appLink').href = APP_URL;
-  if (location.hash === '#setup') {
-    // ホーム画面には「#setup の付かない URL」を登録させたいので、表示中の URL から外しておく
-    history.replaceState(null, '', location.pathname + location.search);
+  // LINE・Instagram・Facebook などのアプリ内ブラウザ
+  var inApp = /\bLine\/|FBAN|FBAV|Instagram/i.test(navigator.userAgent);
+  if (location.hash === '#setup' && inApp) {
+    // LINE で送る URL には ?openExternalBrowser=1 を付けるので通常は Safari で開くが、付け忘れたときの案内
+    document.getElementById('go').hidden = true;
+    document.getElementById('inapp').hidden = false;
+  } else if (location.hash === '#setup') {
+    // ホーム画面には「#setup や ?openExternalBrowser=1 の付かない URL」を登録させたいので、表示中の URL から外しておく
+    history.replaceState(null, '', location.pathname);
     document.getElementById('go').hidden = true;
     document.getElementById('setup').hidden = false;
   } else {
